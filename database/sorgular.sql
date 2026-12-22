@@ -26,3 +26,15 @@ JOIN Siparis s ON r.rota_id = s.rota_id
 JOIN Musteri m ON s.musteri_id = m.musteri_id
 ORDER BY r.rota_id;
 GO
+
+SELECT
+    a.arac_plaka,
+    s.servis_nedeni,
+    s.yapilan_islem,
+    s.yapan_firma,
+    s.servis_baslangic_tarihi,
+    s.servis_bitis_tarihi
+FROM AracServis s
+JOIN Arac a ON s.arac_id = a.arac_id
+ORDER BY s.servis_baslangic_tarihi DESC;
+GO
