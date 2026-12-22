@@ -11,3 +11,18 @@ SELECT
 FROM Arac a
 JOIN Depo d ON a.depo_id = d.depo_id;
 GO
+
+SELECT
+    r.rota_id,
+    a.arac_plaka,
+    s.siparis_no,
+    s.agirlik,
+    s.hacim,
+    m.musteri_adi,
+    m.musteri_soyadi
+FROM AracaOzelRota r
+JOIN Arac a ON r.arac_id = a.arac_id
+JOIN Siparis s ON r.rota_id = s.rota_id
+JOIN Musteri m ON s.musteri_id = m.musteri_id
+ORDER BY r.rota_id;
+GO
