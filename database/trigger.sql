@@ -1,4 +1,4 @@
-USE FiloYonetimi;
+USE FiloYonetimiDB;
 GO
 
 CREATE TRIGGER trg_AtamaCakisma
