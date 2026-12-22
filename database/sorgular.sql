@@ -38,3 +38,17 @@ FROM AracServis s
 JOIN Arac a ON s.arac_id = a.arac_id
 ORDER BY s.servis_baslangic_tarihi DESC;
 GO
+
+SELECT
+    a.arac_plaka,
+    s.sicil_no,
+    s.ehliyet_turu,
+    atama.atama_baslangic_tarihi,
+    atama.atama_bitis_tarihi
+FROM AracSurucuAtama atama
+JOIN Arac a ON atama.arac_id = a.arac_id
+JOIN Surucu s ON atama.surucu_id = s.surucu_id
+WHERE atama.atama_baslangic_tarihi <= SYSDATETIME()
+  AND (atama.atama_bitis_tarihi IS NULL
+       OR atama.atama_bitis_tarihi > SYSDATETIME());
+GO
